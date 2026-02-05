@@ -4,9 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport"
 content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-
 <title>Portrait Glow</title>
-
 <style>
 html, body {
   margin: 0;
@@ -15,7 +13,6 @@ html, body {
   height: 100%;
   background: black;
 }
-
 body {
   display: flex;
   justify-content: center;
@@ -26,7 +23,6 @@ body {
   overflow: hidden;
   touch-action: manipulation;
 }
-
 /* Lock portrait visual */
 .container {
   width: 100%;
@@ -35,7 +31,6 @@ body {
   max-height: 100vh;
   position: relative;
 }
-
 /* RGB glow halus */
 .glow {
   position: absolute;
@@ -56,12 +51,10 @@ body {
   filter: blur(140px);
   opacity: 0.55;
 }
-
 @keyframes rgbmove {
   0% { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
 }
-
 #hint {
   position: absolute;
   inset: 0;
@@ -75,29 +68,22 @@ body {
 }
 </style>
 </head>
-
 <body onclick="startAudio()">
-
 <div class="container">
   <div class="glow"></div>
   <div id="hint">Tap di mana aja</div>
 </div>
-
 <audio id="bgm" loop>
   <source src="sound.mp3" type="audio/mpeg">
 </audio>
-
 <script>
 let started = false;
-
 function startAudio(){
   if(started) return;
   started = true;
-
   const audio = document.getElementById("bgm");
   audio.volume = 0;
   audio.play();
-
   // fade in ke full volume
   let v = 0;
   const fade = setInterval(() => {
@@ -108,10 +94,8 @@ function startAudio(){
     }
     audio.volume = v;
   }, 180);
-
   document.getElementById("hint").innerText = "Enjoy 🎧";
 }
 </script>
-
 </body>
 </html>
